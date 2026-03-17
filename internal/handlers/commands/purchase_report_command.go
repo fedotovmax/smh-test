@@ -8,8 +8,8 @@ import (
 	"path"
 	"time"
 
+	"github.com/fedotovmax/smh-test/internal/models"
 	"github.com/fedotovmax/smh-test/internal/ports"
-	"github.com/fedotovmax/smh-test/saves/models"
 )
 
 type PurchaseReportCommand struct {

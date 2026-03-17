@@ -3,7 +3,7 @@ package ports
 import (
 	"context"
 
-	"github.com/fedotovmax/smh-test/saves/models"
+	"github.com/fedotovmax/smh-test/internal/models"
 )
 
 type PurchaseReportCreator interface {

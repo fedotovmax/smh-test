@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/fedotovmax/smh-test/internal/http"
-	"github.com/fedotovmax/smh-test/saves/models"
+	"github.com/fedotovmax/smh-test/internal/models"
 	"google.golang.org/genai"
 )
 

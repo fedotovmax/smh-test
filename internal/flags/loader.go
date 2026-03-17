@@ -27,14 +27,14 @@ func Load(defaultConfigPath string) (*Flags, error) {
 	flag.StringVar(&configPath, "config_path", defaultConfigPath, "path to config file")
 	flag.StringVar(&configPath, "c", defaultConfigPath, "path to config file (shorthand)")
 
-	flag.StringVar(&purchasesFileSaveFolderPath, "purchases_path", "", "path to purchases file")
-	flag.StringVar(&purchasesFileSaveFolderPath, "p", "", "path to purchases file (shorthand)")
+	flag.StringVar(&purchasesFileSaveFolderPath, "purchases_path", "", "path to purchases file - required")
+	flag.StringVar(&purchasesFileSaveFolderPath, "p", "", "path to purchases file (shorthand) - required")
 
-	flag.StringVar(&fileName, "name", "", "name of the purchase report")
-	flag.StringVar(&fileName, "n", "", "name of the purchase report (shorthand)")
+	flag.StringVar(&fileName, "name", "", "name of the purchase report - required")
+	flag.StringVar(&fileName, "n", "", "name of the purchase report (shorthand) - required")
 
-	flag.StringVar(&inputPath, "input_path", "", "path to input file")
-	flag.StringVar(&inputPath, "i", "", "path to input file (shorthand)")
+	flag.StringVar(&inputPath, "input_path", "", "path to input file - required")
+	flag.StringVar(&inputPath, "i", "", "path to input file (shorthand) - required")
 
 	flag.Parse()
 
