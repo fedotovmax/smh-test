@@ -43,7 +43,9 @@ func (c *Client) CreatePurchaseReport(ctx context.Context, input string) (models
             ],
             "grand_total": 100
           }
-          Выдавай ТОЛЬКО чистый JSON. Если данных не хватает для восприятия информации корректо, верни строку unknown.`),
+          Выдавай ТОЛЬКО чистый JSON и соблюдай типы данных и формат. Если не указано количество - то оно равно одному.
+					Если не указана цена - то она равна нулю.
+					Если данных не хватает для восприятия информации корректо, верни JSON {"message": "insufficient data to create purchase report"}`),
 	}
 
 	result, err := c.conn.Models.GenerateContent(
@@ -61,9 +63,17 @@ func (c *Client) CreatePurchaseReport(ctx context.Context, input string) (models
 		return models.PurchaseReport{}, fmt.Errorf("failed to create purchase report: %w", err)
 	}
 
+	text := result.Text()
+
+	var errorResponse models.ErrorResponse
+
+	if err := json.Unmarshal([]byte(text), &errorResponse); err == nil && errorResponse.Message != "" {
+		return models.PurchaseReport{}, fmt.Errorf("gemini logic error response: %s", errorResponse.Message)
+	}
+
 	var report models.PurchaseReport
 
-	if err := json.Unmarshal([]byte(result.Text()), &report); err != nil {
+	if err := json.Unmarshal([]byte(text), &report); err != nil {
 		return models.PurchaseReport{}, fmt.Errorf("failed to unmarshal purchase report: %w", err)
 	}
 

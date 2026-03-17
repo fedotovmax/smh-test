@@ -4,8 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
 	"path"
+	"strings"
 	"time"
 
 	"github.com/fedotovmax/smh-test/internal/models"
@@ -53,10 +55,24 @@ func (c *PurchaseReportCommand) Execute(inputPath string) (string, error) {
 }
 
 func (c *PurchaseReportCommand) readInputFile(inputPath string) (string, error) {
+
 	bytes, err := os.ReadFile(inputPath)
 	if err != nil {
 		return "", fmt.Errorf("failed to read input file: %w", err)
 	}
+
+	if len(bytes) == 0 {
+		return "", nil
+	}
+
+	mimeType := http.DetectContentType(bytes)
+
+	isText := strings.HasPrefix(mimeType, "text/")
+
+	if !isText {
+		return "", fmt.Errorf("file type should be text: %s", mimeType)
+	}
+
 	return string(bytes), nil
 }
 
