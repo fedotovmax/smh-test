@@ -10,7 +10,7 @@ type Config struct {
 	AiAPIKey string
 }
 
-func NewConfig(path string) (*Config, error) {
+func New(path string) (*Config, error) {
 
 	err := godotenv.Load(path)
 
