@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"os"
 	"path"
 	"strings"
 	"time"
 
+	"github.com/fedotovmax/smh-test/internal/http"
 	"github.com/fedotovmax/smh-test/internal/models"
 	"github.com/fedotovmax/smh-test/internal/ports"
 )
@@ -65,9 +65,9 @@ func (c *PurchaseReportCommand) readInputFile(inputPath string) (string, error) 
 		return "", nil
 	}
 
-	mimeType := http.DetectContentType(bytes)
+	mimeType := http.GetContentType(bytes)
 
-	isText := strings.HasPrefix(mimeType, "text/")
+	isText := strings.HasPrefix(mimeType, http.ContentTypeTextLike)
 
 	if !isText {
 		return "", fmt.Errorf("file type should be text: %s", mimeType)
